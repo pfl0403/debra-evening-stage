@@ -1,0 +1,85 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Debra Chinese Flashcards 生字闪卡</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:linear-gradient(160deg,#f3e8ff,#fdf2f8);color:#4c1d95;min-height:100vh;padding:16px}
+h1{text-align:center;font-size:24px;margin:8px 0 2px}.sub{text-align:center;color:#7c3aed;margin-bottom:12px}
+.controls{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:12px}
+select,button{font-size:16px;padding:10px 14px;border-radius:999px;border:2px solid #c4b5fd;background:#fff;color:#5b21b6;cursor:pointer}
+button:active{transform:scale(.97)}button.on{background:#7c3aed;color:#fff}
+.card{max-width:520px;margin:0 auto;background:#fff;border-radius:28px;box-shadow:0 10px 30px rgba(124,58,237,.25);padding:28px 20px;text-align:center;min-height:340px;display:flex;flex-direction:column;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.unit{color:#a78bfa;font-size:15px}
+.big{font-size:150px;line-height:1.15;font-weight:600}
+.word{font-size:44px;margin-top:6px}
+.en{font-size:24px;color:#7c3aed;margin-top:8px}
+.hint{color:#a78bfa;margin-top:14px;font-size:15px}
+.nav{max-width:520px;margin:14px auto 0;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.nav button{flex:1;padding:14px;font-size:17px}
+#pos{font-size:16px;min-width:70px;text-align:center}
+.bunny{font-size:34px;text-align:center}
+</style></head><body>
+<div class="bunny">🐰🩰</div>
+<h1>Debra's Chinese Flashcards</h1>
+<div class="sub">生字闪卡 · 第一级下期 · 前十个单元</div>
+<div class="controls">
+<select id="filter"><option value="0">All units 全部</option></select>
+<button id="shuffle">🔀 Shuffle 打乱</button>
+<button id="markedOnly">🔖 Review marked</button>
+</div>
+<div class="card" id="card">
+<div class="unit" id="unit">Unit 1 · 第1单元</div>
+<div class="big" id="big">回</div>
+<div id="back" style="display:none"><div class="word" id="word">回家</div><div class="en" id="en">go back / return home</div></div>
+<div class="hint" id="hint">Tap card to flip · 点卡片翻面</div>
+</div>
+<div class="nav">
+<button id="prev">← Previous 上一个</button><div id="pos">1 / 93</div><button id="next">Next 下一个 →</button>
+</div>
+<div class="controls" style="margin-top:12px">
+<button id="speak">🔊 Hear it 听一听</button>
+<button id="mark">🔖 Mark for review 还要复习</button>
+</div>
+<div id="staticList" style="max-width:520px;margin:20px auto;background:#fff;border-radius:20px;padding:16px;text-align:left"><p><b>Unit 1 第1单元：</b>回 家 请 开 用 快 到 好 手 谢</p><p><b>Unit 2 第2单元：</b>来 画 玩 鸟 飞 呀 明 狐 狸</p><p><b>Unit 3 第3单元：</b>儿 它 懂 响 睡 别 都 话 就</p><p><b>Unit 4 第4单元：</b>四 五 还 又 他 她 问 太 阳</p><p><b>Unit 5 第5单元：</b>松 起 公 六 七 八 几 点 钟 黑</p><p><b>Unit 6 第6单元：</b>月 亮 星 午 晚 出 抓 狼 听</p><p><b>Unit 7 第7单元：</b>九 十 什 么 腿 笔 心 马 巴 条</p><p><b>Unit 8 第8单元：</b>红 黄 绿 白 送 给 枝 球 双</p><p><b>Unit 9 第9单元：</b>左 右 这 那 哪 孩 两 对</p><p><b>Unit 10 第10单元：</b>女 男 奶 妈 姐 妹 爸 爷 哥 弟</p></div><script>
+const DATA=[{"unit": 1, "char": "回", "word": "回家", "en": "go back / return home"}, {"unit": 1, "char": "家", "word": "回家", "en": "home / family"}, {"unit": 1, "char": "请", "word": "请坐", "en": "please"}, {"unit": 1, "char": "开", "word": "开门", "en": "open"}, {"unit": 1, "char": "用", "word": "用手", "en": "use"}, {"unit": 1, "char": "快", "word": "快走", "en": "fast / quickly"}, {"unit": 1, "char": "到", "word": "走到", "en": "arrive / to"}, {"unit": 1, "char": "好", "word": "好朋友", "en": "good"}, {"unit": 1, "char": "手", "word": "小手", "en": "hand"}, {"unit": 1, "char": "谢", "word": "谢谢", "en": "thank"}, {"unit": 2, "char": "来", "word": "快来", "en": "come"}, {"unit": 2, "char": "画", "word": "画画", "en": "draw / picture"}, {"unit": 2, "char": "玩", "word": "好玩", "en": "play / fun"}, {"unit": 2, "char": "鸟", "word": "小鸟", "en": "bird"}, {"unit": 2, "char": "飞", "word": "小鸟飞", "en": "fly"}, {"unit": 2, "char": "呀", "word": "多好呀", "en": "wow! (particle)"}, {"unit": 2, "char": "明", "word": "明天", "en": "bright / tomorrow"}, {"unit": 2, "char": "狐", "word": "狐狸", "en": "fox"}, {"unit": 2, "char": "狸", "word": "狐狸", "en": "fox"}, {"unit": 3, "char": "儿", "word": "儿子", "en": "child / son"}, {"unit": 3, "char": "它", "word": "它们", "en": "it"}, {"unit": 3, "char": "懂", "word": "懂了", "en": "understand"}, {"unit": 3, "char": "响", "word": "响三下", "en": "make a sound"}, {"unit": 3, "char": "睡", "word": "睡觉", "en": "sleep"}, {"unit": 3, "char": "别", "word": "别去", "en": "don't"}, {"unit": 3, "char": "都", "word": "都会", "en": "all"}, {"unit": 3, "char": "话", "word": "说话", "en": "words / talk"}, {"unit": 3, "char": "就", "word": "就是", "en": "then / just"}, {"unit": 4, "char": "四", "word": "四天", "en": "four"}, {"unit": 4, "char": "五", "word": "五个", "en": "five"}, {"unit": 4, "char": "还", "word": "还有", "en": "still / also"}, {"unit": 4, "char": "又", "word": "又来了", "en": "again"}, {"unit": 4, "char": "他", "word": "他们", "en": "he"}, {"unit": 4, "char": "她", "word": "她们", "en": "she"}, {"unit": 4, "char": "问", "word": "问路", "en": "ask"}, {"unit": 4, "char": "太", "word": "太阳", "en": "too / sun"}, {"unit": 4, "char": "阳", "word": "太阳", "en": "sun"}, {"unit": 5, "char": "松", "word": "松鼠", "en": "pine / squirrel"}, {"unit": 5, "char": "起", "word": "起来", "en": "get up"}, {"unit": 5, "char": "公", "word": "外公", "en": "grandpa (mom's dad)"}, {"unit": 5, "char": "六", "word": "六个", "en": "six"}, {"unit": 5, "char": "七", "word": "七只", "en": "seven"}, {"unit": 5, "char": "八", "word": "八个", "en": "eight"}, {"unit": 5, "char": "几", "word": "几点", "en": "how many / what time"}, {"unit": 5, "char": "点", "word": "几点钟", "en": "o'clock / a little"}, {"unit": 5, "char": "钟", "word": "几点钟", "en": "clock"}, {"unit": 5, "char": "黑", "word": "天黑了", "en": "black / dark"}, {"unit": 6, "char": "月", "word": "月亮", "en": "moon"}, {"unit": 6, "char": "亮", "word": "月亮", "en": "bright"}, {"unit": 6, "char": "星", "word": "星星", "en": "star"}, {"unit": 6, "char": "午", "word": "中午", "en": "noon"}, {"unit": 6, "char": "晚", "word": "晚上", "en": "evening / late"}, {"unit": 6, "char": "出", "word": "出来", "en": "come out"}, {"unit": 6, "char": "抓", "word": "抓老鼠", "en": "catch / grab"}, {"unit": 6, "char": "狼", "word": "老狼", "en": "wolf"}, {"unit": 6, "char": "听", "word": "听见", "en": "listen / hear"}, {"unit": 7, "char": "九", "word": "九只", "en": "nine"}, {"unit": 7, "char": "十", "word": "十个", "en": "ten"}, {"unit": 7, "char": "什", "word": "什么", "en": "what"}, {"unit": 7, "char": "么", "word": "什么", "en": "what"}, {"unit": 7, "char": "腿", "word": "大腿", "en": "leg"}, {"unit": 7, "char": "笔", "word": "画笔", "en": "pen / pencil"}, {"unit": 7, "char": "心", "word": "心里", "en": "heart"}, {"unit": 7, "char": "马", "word": "大马", "en": "horse"}, {"unit": 7, "char": "巴", "word": "尾巴", "en": "tail (in 尾巴)"}, {"unit": 7, "char": "条", "word": "一条河", "en": "measure word for long things"}, {"unit": 8, "char": "红", "word": "红花", "en": "red"}, {"unit": 8, "char": "黄", "word": "黄花", "en": "yellow"}, {"unit": 8, "char": "绿", "word": "绿树", "en": "green"}, {"unit": 8, "char": "白", "word": "白天", "en": "white"}, {"unit": 8, "char": "送", "word": "送给", "en": "give / send"}, {"unit": 8, "char": "给", "word": "送给", "en": "give to"}, {"unit": 8, "char": "枝", "word": "一枝笔", "en": "measure word for pens/flowers"}, {"unit": 8, "char": "球", "word": "玩球", "en": "ball"}, {"unit": 8, "char": "双", "word": "一双手", "en": "pair"}, {"unit": 9, "char": "左", "word": "左边", "en": "left"}, {"unit": 9, "char": "右", "word": "右边", "en": "right"}, {"unit": 9, "char": "这", "word": "这里", "en": "this"}, {"unit": 9, "char": "那", "word": "那里", "en": "that"}, {"unit": 9, "char": "哪", "word": "哪里", "en": "where / which"}, {"unit": 9, "char": "孩", "word": "孩子", "en": "child"}, {"unit": 9, "char": "两", "word": "两个", "en": "two"}, {"unit": 9, "char": "对", "word": "对的", "en": "correct / pair"}, {"unit": 10, "char": "女", "word": "女孩", "en": "girl / female"}, {"unit": 10, "char": "男", "word": "男孩", "en": "boy / male"}, {"unit": 10, "char": "奶", "word": "奶奶", "en": "grandma (dad's mom)"}, {"unit": 10, "char": "妈", "word": "妈妈", "en": "mom"}, {"unit": 10, "char": "姐", "word": "姐姐", "en": "big sister"}, {"unit": 10, "char": "妹", "word": "妹妹", "en": "little sister"}, {"unit": 10, "char": "爸", "word": "爸爸", "en": "dad"}, {"unit": 10, "char": "爷", "word": "爷爷", "en": "grandpa (dad's dad)"}, {"unit": 10, "char": "哥", "word": "哥哥", "en": "big brother"}, {"unit": 10, "char": "弟", "word": "弟弟", "en": "little brother"}];
+let deck=DATA.slice(),i=0,flipped=false,markedOnly=false;
+let marked=new Set(JSON.parse(localStorage.getItem('debraMarked')||'[]'));
+const $=id=>document.getElementById(id);
+for(let u=1;u<=10;u++){const o=document.createElement('option');o.value=u;o.textContent='Unit '+u+' 第'+u+'单元';$('filter').appendChild(o);}
+function key(c){return c.unit+'-'+c.char;}
+function rebuild(){
+ const u=+$('filter').value;
+ deck=DATA.filter(c=>(!u||c.unit===u)&&(!markedOnly||marked.has(key(c))));
+ i=0;flipped=false;render();
+}
+function render(){
+ if(!deck.length){$('big').textContent='🎉';$('unit').textContent='';$('back').style.display='none';$('hint').textContent='No cards here yet — mark some first!';$('pos').textContent='0 / 0';return;}
+ const c=deck[i];
+ $('unit').textContent='Unit '+c.unit+' · 第'+c.unit+'单元';
+ $('big').textContent=c.char;
+ $('word').textContent=c.word;$('en').textContent=c.en;
+ $('back').style.display=flipped?'block':'none';
+ $('hint').textContent=flipped?'Tap to flip back · 点一下翻回去':'Tap card to flip · 点卡片翻面';
+ $('pos').textContent=(i+1)+' / '+deck.length;
+ $('prev').disabled=i===0;$('next').disabled=i===deck.length-1;
+ $('mark').classList.toggle('on',marked.has(key(c)));
+ $('mark').textContent=marked.has(key(c))?'🔖 Marked ✓ 还要复习':'🔖 Mark for review 还要复习';
+}
+function speak(){
+ if(!deck.length)return;const c=deck[i];
+ speechSynthesis.cancel();
+ const u=new SpeechSynthesisUtterance(flipped?c.word:c.char);u.lang='zh-CN';u.rate=.8;
+ const v=speechSynthesis.getVoices().find(v=>v.lang&&v.lang.startsWith('zh'));if(v)u.voice=v;
+ speechSynthesis.speak(u);
+}
+$('card').onclick=()=>{flipped=!flipped;render();};
+$('big').onclick=e=>{e.stopPropagation();speak();};
+$('speak').onclick=speak;
+$('prev').onclick=()=>{if(i>0){i--;flipped=false;render();}};
+$('next').onclick=()=>{if(i<deck.length-1){i++;flipped=false;render();}};
+$('shuffle').onclick=()=>{for(let k=deck.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[deck[k],deck[j]]=[deck[j],deck[k]];}i=0;flipped=false;render();};
+$('filter').onchange=rebuild;
+$('markedOnly').onclick=()=>{markedOnly=!markedOnly;$('markedOnly').classList.toggle('on',markedOnly);rebuild();};
+$('mark').onclick=()=>{if(!deck.length)return;const k=key(deck[i]);marked.has(k)?marked.delete(k):marked.add(k);localStorage.setItem('debraMarked',JSON.stringify([...marked]));render();};
+document.getElementById('staticList').style.display='none';
+render();
+</script></body></html>
